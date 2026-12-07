@@ -1,6 +1,7 @@
 <?php
 
-session_start();
+require_once __DIR__ . "/bootstrap.php";
+chickgo_start_session();
 
 if (
     !isset($_SESSION["user_logged_in"]) ||
@@ -206,7 +207,7 @@ $userEmail = $_SESSION["user_email"];
                 Explore our delicious Chick Go meals.
             </p>
 
-            <a href="product.php">
+            <a href="product.html">
                 View Products
             </a>
 
@@ -225,7 +226,7 @@ $userEmail = $_SESSION["user_email"];
                 Choose your favorite chicken meal.
             </p>
 
-            <a href="product.php">
+            <a href="product.html">
                 Order Now
             </a>
 
@@ -244,7 +245,7 @@ $userEmail = $_SESSION["user_email"];
                 Return to the Chick Go homepage.
             </p>
 
-            <a href="index.php">
+            <a href="index.html">
                 Go Home
             </a>
 

@@ -1,7 +1,7 @@
-
 <?php
 
-session_start();
+require_once __DIR__ . "/bootstrap.php";
+chickgo_start_session();
 
 // =====================================
 // PROCESS CUSTOMER ORDER
@@ -31,7 +31,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     // LOAD PRODUCTS FROM JSON
     // =====================================
 
-    $productFile = __DIR__ . "/data/products.json";
+    $productFile = chickgo_data_path("products.json");
 
     if (!file_exists($productFile)) {
         die("Products file not found.");

@@ -1,6 +1,6 @@
-
 <?php
-session_start();
+require_once __DIR__ . "/bootstrap.php";
+chickgo_start_session();
 ?>
 
 <!DOCTYPE html>
@@ -91,6 +91,25 @@ session_start();
             background: #6e0101;
         }
 
+        .customer-button {
+            background: #dc560e;
+            color: white;
+        }
+
+        .customer-button:hover {
+            background: #b94408;
+        }
+
+        .register-button {
+            background: #fff4ec;
+            color: #910202;
+            border: 2px solid #dc560e;
+        }
+
+        .register-button:hover {
+            background: #ffe6d5;
+        }
+
         .portal-button i {
             margin-right: 8px;
         }
@@ -122,9 +141,31 @@ session_start();
                 Choose how you want to access Chick Go.
             </p>
 
+            <!-- CUSTOMER LOGIN -->
+
+            <a href="user-login.php"
+               class="portal-button customer-button">
+
+                <i class="fas fa-user"></i>
+
+                Customer Login
+
+            </a>
+
+            <!-- CUSTOMER REGISTER -->
+
+            <a href="user-register.php"
+               class="portal-button register-button">
+
+                <i class="fas fa-user-plus"></i>
+
+                Create Customer Account
+
+            </a>
+
             <!-- ADMIN LOGIN -->
 
-            <a href="admin/login.php"
+            <a href="Admin/login.php"
                class="portal-button admin-button">
 
                 <i class="fas fa-user-shield"></i>
@@ -135,7 +176,7 @@ session_start();
 
             <!-- BACK TO HOME -->
 
-            <a href="index.php" class="back-home">
+            <a href="index.html" class="back-home">
 
                 <i class="fas fa-arrow-left"></i>
 

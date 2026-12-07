@@ -1,5 +1,6 @@
-
 <?php
+
+require_once __DIR__ . "/bootstrap.php";
 
 header("Content-Type: application/json; charset=UTF-8");
 
@@ -7,7 +8,7 @@ header("Content-Type: application/json; charset=UTF-8");
 // PRODUCT FILE
 // =====================================
 
-$productFile = __DIR__ . "/data/products.json";
+$productFile = chickgo_data_path("products.json");
 
 // =====================================
 // CHECK IF FILE EXISTS

@@ -97,9 +97,78 @@ async function loadProducts() {
 // DISPLAY CUSTOMER PRODUCTS
 // =====================================
 
+function createProductCard(product, allowQuickOrder) {
+
+    const card = document.createElement("div");
+    card.className = "product-card";
+
+    if (product.image || product.category === "Food") {
+        const image = document.createElement("img");
+
+        image.src = product.image || "images/fried_chicken_100x100.jpg";
+        image.alt = product.name;
+
+        image.onerror = function () {
+            this.style.display = "none";
+        };
+
+        card.appendChild(image);
+    }
+
+    const name = document.createElement("h3");
+    name.textContent = product.name;
+
+    const price = document.createElement("p");
+    price.textContent = "₱" + Number(product.price).toFixed(2);
+
+    const actions = document.createElement("div");
+    actions.className = "product-card-actions";
+
+    const addCartBtn = document.createElement("button");
+    addCartBtn.type = "button";
+    addCartBtn.className = "add-cart-btn";
+    addCartBtn.textContent = "🛒 Add to Cart";
+
+    addCartBtn.addEventListener("click", function () {
+        if (window.ChickGoCart) {
+            window.ChickGoCart.addItem({
+                name: product.name,
+                category: product.category,
+                price: Number(product.price),
+                image: product.image || ""
+            }, 1);
+            renderCartModal();
+        }
+    });
+
+    actions.appendChild(addCartBtn);
+
+    if (allowQuickOrder) {
+        const orderBtn = document.createElement("button");
+        orderBtn.type = "button";
+        orderBtn.textContent = "Order Now";
+
+        orderBtn.addEventListener("click", function () {
+            startOrder(product.name);
+        });
+
+        actions.appendChild(orderBtn);
+    }
+
+    card.appendChild(name);
+    card.appendChild(price);
+    card.appendChild(actions);
+
+    return card;
+}
+
 function displayProducts() {
 
     const container = document.getElementById("productContainer");
+    const addOnsContainer = document.getElementById("addOnsContainer");
+    const addOnsHeading = document.getElementById("addOnsHeading");
+    const drinksContainer = document.getElementById("drinksContainer");
+    const drinksHeading = document.getElementById("drinksHeading");
 
     if (!container) return;
 
@@ -115,46 +184,49 @@ function displayProducts() {
         container.innerHTML =
             "<p>No food products are currently available.</p>";
 
-        return;
-    }
+    } else {
 
-    foods.forEach(product => {
-
-        const card = document.createElement("div");
-        card.className = "product-card";
-
-        const image = document.createElement("img");
-
-        image.src = product.image || "images/fried_chicken_100x100.jpg";
-        image.alt = product.name;
-
-        image.onerror = function () {
-            this.style.display = "none";
-        };
-
-        const name = document.createElement("h3");
-        name.textContent = product.name;
-
-        const price = document.createElement("p");
-        price.textContent = "₱" + Number(product.price).toFixed(2);
-
-        const button = document.createElement("button");
-
-        button.type = "button";
-        button.textContent = "Order Now";
-
-        button.addEventListener("click", function () {
-            startOrder(product.name);
+        foods.forEach(product => {
+            container.appendChild(createProductCard(product, true));
         });
 
-        card.appendChild(image);
-        card.appendChild(name);
-        card.appendChild(price);
-        card.appendChild(button);
+    }
 
-        container.appendChild(card);
+    if (addOnsContainer && addOnsHeading) {
+        addOnsContainer.innerHTML = "";
 
-    });
+        const addOns = allProducts.filter(product =>
+            product.category === "Add-ons" &&
+            Number(product.price) > 0
+        );
+
+        if (addOns.length > 0) {
+            addOnsHeading.style.display = "block";
+            addOns.forEach(product => {
+                addOnsContainer.appendChild(createProductCard(product, false));
+            });
+        } else {
+            addOnsHeading.style.display = "none";
+        }
+    }
+
+    if (drinksContainer && drinksHeading) {
+        drinksContainer.innerHTML = "";
+
+        const drinks = allProducts.filter(product =>
+            product.category === "Drinks" &&
+            Number(product.price) > 0
+        );
+
+        if (drinks.length > 0) {
+            drinksHeading.style.display = "block";
+            drinks.forEach(product => {
+                drinksContainer.appendChild(createProductCard(product, false));
+            });
+        } else {
+            drinksHeading.style.display = "none";
+        }
+    }
 
 }
 
@@ -916,7 +988,192 @@ function completeOrder(paymentMethod) {
 }
 
 // =====================================
+// SHOPPING CART MODAL FUNCTIONS
+// =====================================
+
+function openCartModal() {
+    const modal = document.getElementById("cartModal");
+    if (!modal) return;
+    renderCartModal();
+    modal.style.display = "flex";
+    modal.setAttribute("aria-hidden", "false");
+}
+
+function closeCartModal() {
+    const modal = document.getElementById("cartModal");
+    if (!modal) return;
+    modal.style.display = "none";
+    modal.setAttribute("aria-hidden", "true");
+}
+
+function renderCartModal() {
+    const listEl = document.getElementById("cartItemsList");
+    const countTextEl = document.getElementById("cartCountText");
+    const totalEl = document.getElementById("cartGrandTotal");
+    const checkoutBtn = document.getElementById("cartCheckoutBtn");
+    const clearBtn = document.getElementById("cartClearBtn");
+
+    if (!listEl || !window.ChickGoCart) return;
+
+    const cart = window.ChickGoCart.getCart();
+    const totalItems = window.ChickGoCart.getCount();
+
+    if (countTextEl) {
+        countTextEl.textContent =
+            totalItems === 1
+                ? "1 item in your cart"
+                : totalItems + " items in your cart";
+    }
+
+    listEl.innerHTML = "";
+
+    if (cart.length === 0) {
+        listEl.innerHTML =
+            '<div class="cart-empty">Your cart is empty. Click "Add to Cart" on any item to get started!</div>';
+        if (totalEl) totalEl.textContent = "₱0.00";
+        if (checkoutBtn) checkoutBtn.disabled = true;
+        if (clearBtn) clearBtn.style.display = "none";
+        return;
+    }
+
+    if (checkoutBtn) checkoutBtn.disabled = false;
+    if (clearBtn) clearBtn.style.display = "block";
+
+    let grandTotal = 0;
+
+    cart.forEach(item => {
+        const subtotal = Number(item.price) * Number(item.quantity);
+        grandTotal += subtotal;
+
+        const row = document.createElement("div");
+        row.className = "cart-item-row";
+
+        const info = document.createElement("div");
+        info.className = "cart-item-info";
+
+        const title = document.createElement("strong");
+        title.textContent = item.name;
+
+        const meta = document.createElement("span");
+        meta.className = "cart-item-meta";
+        meta.textContent =
+            item.category +
+            " • ₱" + Number(item.price).toFixed(2) +
+            " each • Subtotal: ₱" + subtotal.toFixed(2);
+
+        info.appendChild(title);
+        info.appendChild(meta);
+
+        const controls = document.createElement("div");
+        controls.className = "cart-item-controls";
+
+        const minusBtn = document.createElement("button");
+        minusBtn.type = "button";
+        minusBtn.className = "cart-qty-btn";
+        minusBtn.textContent = "−";
+        minusBtn.addEventListener("click", function () {
+            window.ChickGoCart.updateQuantity(item.name, item.category, -1);
+            renderCartModal();
+        });
+
+        const qtySpan = document.createElement("span");
+        qtySpan.className = "cart-qty-value";
+        qtySpan.textContent = String(item.quantity);
+
+        const plusBtn = document.createElement("button");
+        plusBtn.type = "button";
+        plusBtn.className = "cart-qty-btn";
+        plusBtn.textContent = "+";
+        plusBtn.addEventListener("click", function () {
+            window.ChickGoCart.updateQuantity(item.name, item.category, 1);
+            renderCartModal();
+        });
+
+        const removeBtn = document.createElement("button");
+        removeBtn.type = "button";
+        removeBtn.className = "cart-remove-btn";
+        removeBtn.title = "Remove item";
+        removeBtn.textContent = "×";
+        removeBtn.addEventListener("click", function () {
+            window.ChickGoCart.removeItem(item.name, item.category);
+            renderCartModal();
+        });
+
+        controls.appendChild(minusBtn);
+        controls.appendChild(qtySpan);
+        controls.appendChild(plusBtn);
+        controls.appendChild(removeBtn);
+
+        row.appendChild(info);
+        row.appendChild(controls);
+        listEl.appendChild(row);
+    });
+
+    if (totalEl) {
+        totalEl.textContent = "₱" + grandTotal.toFixed(2);
+    }
+}
+
+function clearShoppingCart() {
+    if (!window.ChickGoCart) return;
+    window.ChickGoCart.clearCart();
+    renderCartModal();
+    window.ChickGoCart.showToast("Cart cleared.");
+}
+
+function checkoutFromCart() {
+    if (!window.ChickGoCart) return;
+
+    const cart = window.ChickGoCart.getCart();
+    if (cart.length === 0) {
+        alert("Your cart is empty.");
+        return;
+    }
+
+    chickenOrders = {};
+    drinkOrders = {};
+    addOnOrders = {};
+
+    cart.forEach(item => {
+        if (item.category === "Food" && Object.prototype.hasOwnProperty.call(chickenProducts, item.name)) {
+            chickenOrders[item.name] = (chickenOrders[item.name] || 0) + item.quantity;
+        } else if (item.category === "Drinks" && Object.prototype.hasOwnProperty.call(drinkProducts, item.name)) {
+            drinkOrders[item.name] = (drinkOrders[item.name] || 0) + item.quantity;
+        } else if (item.category === "Add-ons" && Object.prototype.hasOwnProperty.call(addOnProducts, item.name)) {
+            addOnOrders[item.name] = (addOnOrders[item.name] || 0) + item.quantity;
+        }
+    });
+
+    if (Object.keys(chickenOrders).length === 0) {
+        alert("Please add at least one chicken meal to your cart before checking out.");
+        return;
+    }
+
+    closeCartModal();
+    openPopup();
+    showSummary();
+}
+
+window.renderCartModal = renderCartModal;
+
+// =====================================
 // START WHEN PAGE LOADS
 // =====================================
 
-document.addEventListener("DOMContentLoaded", loadProducts);
+document.addEventListener("DOMContentLoaded", function () {
+    loadProducts().then(function () {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("cart") === "open") {
+            openCartModal();
+        }
+    });
+
+    const cartModal = document.getElementById("cartModal");
+    if (cartModal) {
+        cartModal.addEventListener("click", function (event) {
+            if (event.target === cartModal) {
+                closeCartModal();
+            }
+        });
+    }
+});

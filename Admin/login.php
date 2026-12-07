@@ -1,6 +1,6 @@
-
 <?php
-session_start();
+require_once __DIR__ . "/../bootstrap.php";
+chickgo_start_session();
 
 // Redirect if admin is already logged in
 if (isset($_SESSION["admin_logged_in"]) && $_SESSION["admin_logged_in"] === true) {
@@ -240,7 +240,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         </form>
 
-        <a href="../index.php" class="back-home">
+        <a href="../index.html" class="back-home">
             <i class="fas fa-arrow-left"></i> Back to Home
         </a>
 

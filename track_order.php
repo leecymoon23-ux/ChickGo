@@ -1,7 +1,7 @@
-
 <?php
 
-session_start();
+require_once __DIR__ . "/bootstrap.php";
+chickgo_start_session();
 
 // =====================================
 // HELPER FUNCTIONS
@@ -73,7 +73,7 @@ if ($orderID !== "") {
     $searchID = strtoupper($orderID);
 
     // Correct orders.json location
-    $orderFile = __DIR__ . "/data/orders.json";
+    $orderFile = chickgo_data_path("orders.json");
 
     if (!file_exists($orderFile)) {
 
@@ -199,6 +199,8 @@ $chickenQuantity = (int)($order["quantity"] ?? 0);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Track Your Order - Chick Go</title>
+
+    <link rel="stylesheet" href="site-ui.css">
 
     <style>
 
@@ -606,7 +608,15 @@ $chickenQuantity = (int)($order["quantity"] ?? 0);
 
         <a href="index.html">Home</a>
 
+        <a href="product.html">Products</a>
+
+        <a href="register.php">Register</a>
+
         <a href="track_order.php">Track Order</a>
+
+        <a href="product.html?cart=open" class="nav-cart-btn" style="margin-left: 20px;">
+            🛒 Cart <span class="cart-badge" data-cart-count>0</span>
+        </a>
 
     </div>
 
@@ -868,6 +878,8 @@ $chickenQuantity = (int)($order["quantity"] ?? 0);
     © <?= date("Y") ?> Chick Go. All Rights Reserved.
 
 </footer>
+
+<script src="site-ui.js"></script>
 
 </body>
 </html>

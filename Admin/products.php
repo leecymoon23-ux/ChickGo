@@ -1,7 +1,7 @@
-
 <?php
 
-session_start();
+require_once __DIR__ . "/../bootstrap.php";
+chickgo_start_session();
 
 // =====================================
 // ADMIN LOGIN CHECK
@@ -19,7 +19,7 @@ if (
 // PRODUCT FILE
 // =====================================
 
-$productFile = __DIR__ . "/../data/products.json";
+$productFile = chickgo_data_path("products.json");
 
 if (!file_exists($productFile)) {
     die("Products file not found. Please create data/products.json first.");

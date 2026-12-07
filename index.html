@@ -10,6 +10,7 @@
 
     <!-- Chick Go CSS -->
     <link rel="stylesheet" href="chick go.css">
+    <link rel="stylesheet" href="site-ui.css">
 
 </head>
 
@@ -33,6 +34,9 @@
         <a href="product.html">Products</a>
         <a href="register.php">Register</a>
         <a href="track_order.php">Track Order</a>
+        <a href="product.html?cart=open" class="nav-cart-btn" aria-label="View shopping cart">
+            🛒 Cart <span class="cart-badge" data-cart-count>0</span>
+        </a>
     </nav>
 
 </header>
@@ -250,6 +254,8 @@
     setInterval(changeSlide, 5000);
 
 </script>
+
+<script src="site-ui.js"></script>
 
 </body>
 

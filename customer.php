@@ -1,5 +1,6 @@
 <?php
-session_start();
+require_once __DIR__ . "/bootstrap.php";
+chickgo_start_session();
 
 // =====================================
 // HELPER
@@ -48,7 +49,7 @@ if (
 // LOAD PRODUCTS AND PRICES
 // =====================================
 
-$productFile = __DIR__ . "/data/products.json";
+$productFile = chickgo_data_path("products.json");
 
 if (!file_exists($productFile)) {
     die("Products file not found. Please check data/products.json.");
@@ -280,8 +281,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         // PREPARE ORDER
         // =====================================
 
-        $ordersFile = __DIR__ . "/data/orders.json";
-        $dataFolder = __DIR__ . "/data";
+        $ordersFile = chickgo_data_path("orders.json");
+        $dataFolder = chickgo_data_dir();
 
         if (!is_dir($dataFolder)) {
             $error = "The data folder does not exist.";

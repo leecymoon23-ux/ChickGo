@@ -1,6 +1,6 @@
-
 <?php
-session_start();
+require_once __DIR__ . "/../bootstrap.php";
+chickgo_start_session();
 
 // =============================================
 // ADMIN LOGIN CHECK
@@ -18,7 +18,7 @@ if (
 // ORDER FILE
 // =============================================
 
-$orderFile = __DIR__ . "/../data/orders.json";
+$orderFile = chickgo_data_path("orders.json");
 
 if (!file_exists($orderFile)) {
     if (!is_dir(dirname($orderFile))) {

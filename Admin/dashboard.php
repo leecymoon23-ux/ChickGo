@@ -1,9 +1,10 @@
-
 <?php
+
+require_once __DIR__ . "/../bootstrap.php";
 
 date_default_timezone_set("Asia/Manila");
 
-session_start();
+chickgo_start_session();
 
 // =============================================
 // PREVENT BACK BUTTON CACHE
@@ -196,7 +197,7 @@ function getChickenQuantity($order) {
 // ORDERS FILE
 // =============================================
 
-$orderFile = __DIR__ . "/../data/orders.json";
+$orderFile = chickgo_data_path("orders.json");
 
 if (!file_exists($orderFile)) {
 

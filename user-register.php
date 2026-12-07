@@ -1,8 +1,9 @@
 <?php
 
-session_start();
+require_once __DIR__ . "/bootstrap.php";
+chickgo_start_session();
 
-$dataFile = "data/users.json";
+$dataFile = chickgo_data_path("users.json");
 
 if (!file_exists($dataFile)) {
     file_put_contents($dataFile, "[]");
@@ -130,6 +131,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <title>Chick Go | User Registration</title>
 
     <link rel="stylesheet" href="chick go.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <style>
 

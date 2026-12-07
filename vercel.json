@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/index.php": {
+      "runtime": "vercel-php@0.7.4"
+    }
+  },
+  "routes": [
+    { "src": "^/data/(.*)$", "status": 403, "dest": "/api/index.php" },
+    { "src": "^/bootstrap\\.php$", "status": 403, "dest": "/api/index.php" },
+    { "src": "^/(.*\\.php)$", "dest": "/api/index.php" },
+    { "src": "^/$", "dest": "/index.html" },
+    { "handle": "filesystem" },
+    { "src": "^/(.*)$", "dest": "/api/index.php" }
+  ]
+}

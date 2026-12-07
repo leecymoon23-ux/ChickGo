@@ -1,7 +1,7 @@
-
 <?php
 
-session_start();
+require_once __DIR__ . "/bootstrap.php";
+chickgo_start_session();
 
 // =============================================
 // CHECK ORDER STATUS
@@ -43,7 +43,7 @@ $addOn = $_SESSION["add_on"] ?? [];
 // LOAD DYNAMIC PRODUCTS
 // =============================================
 
-$productFile = __DIR__ . "/data/products.json";
+$productFile = chickgo_data_path("products.json");
 
 $products = [];
 
@@ -708,6 +708,12 @@ foreach ($addOnItems as $item) {
     </a>
 
 </div>
+
+<script>
+try {
+    localStorage.removeItem("chickgo_cart");
+} catch (err) {}
+</script>
 
 </body>
 

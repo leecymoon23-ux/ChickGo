@@ -10,46 +10,95 @@
 
     <link rel="stylesheet" href="chick go.css">
     <link rel="stylesheet" href="product.css">
+    <link rel="stylesheet" href="site-ui.css">
 </head>
 
 <body>
 
 <!-- NAVBAR -->
 <header class="header">
+
+    <a href="index.html" class="logo">
+        <img src="images/chick-go-logo.png.png" alt="Chick Go Logo">
+        <span>Chick Go</span>
+    </a>
+
     <nav class="navbar">
-
-        <div class="logo">
-            Chick<span>Go</span>
-        </div>
-
-        <ul class="nav-links">
-            <a href="index.html">Home</a>
-            <a href="product.html">Products</a>
-            <a href="register.php">Register</a>
-        </ul>
-
+        <a href="index.html">Home</a>
+        <a href="product.html">Products</a>
+        <a href="register.php">Register</a>
+        <a href="track_order.php">Track Order</a>
+        <button type="button" class="nav-cart-btn" onclick="openCartModal()" aria-label="Open shopping cart">
+            🛒 Cart <span class="cart-badge" id="navCartCount" data-cart-count>0</span>
+        </button>
     </nav>
+
 </header>
 
 
 <!-- PRODUCTS SECTION -->
 <section id="products">
 
-    <h2>Our Products</h2>
+    <div class="products-header">
+        <h2>Our Products</h2>
+        <button type="button" class="floating-cart-summary" onclick="openCartModal()">
+            🛒 View Cart (<span data-cart-count>0</span> items)
+        </button>
+    </div>
 
+    <h3 class="category-heading">Chicken Meals</h3>
     <div class="product-container" id="productContainer">
 
         <p>Loading Chick Go products...</p>
 
     </div>
 
+    <h3 class="category-heading" id="addOnsHeading" style="display:none;">Add-ons</h3>
+    <div class="product-container" id="addOnsContainer"></div>
+
+    <h3 class="category-heading" id="drinksHeading" style="display:none;">Drinks</h3>
+    <div class="product-container" id="drinksContainer"></div>
+
 </section>
+
+
+<!-- SHOPPING CART MODAL -->
+<div id="cartModal" class="popup" aria-hidden="true">
+
+    <div class="popup-content cart-modal-content">
+
+        <span class="close" onclick="closeCartModal()">&times;</span>
+
+        <h2>Your Shopping Cart</h2>
+        <p id="cartCountText">0 items in your cart</p>
+
+        <div id="cartItemsList" class="cart-items-list"></div>
+
+        <div class="cart-total-row">
+            <span>Total</span>
+            <strong id="cartGrandTotal">₱0.00</strong>
+        </div>
+
+        <div class="cart-modal-actions">
+            <button type="button" class="place-btn" id="cartCheckoutBtn" onclick="checkoutFromCart()">
+                Proceed to Checkout
+            </button>
+            <button type="button" class="no-btn" id="cartClearBtn" onclick="clearShoppingCart()">
+                Clear Cart
+            </button>
+        </div>
+
+    </div>
+
+</div>
 
 
 <!-- ORDER POPUP -->
 <div id="orderPopup" class="popup">
 
     <div class="popup-content">
+
+        <span class="close" onclick="closePopup()">&times;</span>
 
         <!-- CHOOSE ANOTHER FLAVOR -->
         <div id="flavorStep" style="display:none;">
@@ -72,8 +121,6 @@
 
         <!-- STEP 1: FOOD -->
         <div id="foodStep">
-
-            <span class="close" onclick="closePopup()">&times;</span>
 
             <h2>Choose Your Food</h2>
 
@@ -255,6 +302,7 @@
 
 
 <!-- JAVASCRIPT -->
+<script src="site-ui.js"></script>
 <script src="Javascript.js"></script>
 
 </body>

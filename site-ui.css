@@ -1,0 +1,258 @@
+/* =========================================
+   CHICK GO - SHARED UI (LOGIN POPUP & CART)
+   ========================================= */
+
+/* NAVBAR CART BUTTON */
+
+.nav-cart-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #910202;
+    color: #ffffff !important;
+    border: none;
+    border-radius: 30px;
+    padding: 9px 16px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.2s ease;
+    white-space: nowrap;
+}
+
+.nav-cart-btn:hover {
+    background: #dc560e;
+    color: #ffffff !important;
+    transform: translateY(-1px);
+}
+
+.cart-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 7px;
+    border-radius: 999px;
+    background: #ff9b2f;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.cart-badge.bump {
+    animation: cartBadgeBump 0.3s ease;
+}
+
+@keyframes cartBadgeBump {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+/* LOCALHOST LOGIN POPUP MODAL */
+
+.cg-login-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 100000;
+    animation: cgFadeIn 0.2s ease;
+}
+
+@keyframes cgFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.cg-login-modal {
+    background: #ffffff;
+    width: 100%;
+    max-width: 430px;
+    border-radius: 20px;
+    padding: 34px 28px 28px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.cg-login-close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    background: transparent;
+    border: none;
+    font-size: 30px;
+    line-height: 1;
+    color: #910202;
+    cursor: pointer;
+}
+
+.cg-login-close:hover {
+    color: #dc560e;
+}
+
+.cg-login-logo {
+    font-size: 28px;
+    font-weight: 900;
+    color: #910202;
+    margin-bottom: 6px;
+}
+
+.cg-login-logo span {
+    color: #dc560e;
+}
+
+.cg-login-badge {
+    display: inline-block;
+    background: #fff1e6;
+    color: #dc560e;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+    letter-spacing: 0.4px;
+}
+
+.cg-login-modal h2 {
+    color: #910202;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.cg-login-modal p {
+    color: #555555;
+    font-size: 15px;
+    line-height: 1.55;
+    margin-bottom: 22px;
+}
+
+.cg-login-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.cg-btn-primary {
+    display: block;
+    width: 100%;
+    padding: 13px 18px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #910202, #dc560e);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.cg-btn-primary:hover {
+    transform: translateY(-2px);
+    opacity: 0.95;
+}
+
+.cg-btn-secondary {
+    display: block;
+    width: 100%;
+    padding: 12px 18px;
+    border-radius: 10px;
+    background: #fff4ec;
+    color: #910202;
+    border: 2px solid #f2c3a7;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.cg-btn-secondary:hover {
+    background: #ffe6d5;
+}
+
+.cg-login-footer {
+    margin-top: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+}
+
+.cg-login-footer a {
+    color: #910202;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.cg-login-footer a:hover {
+    color: #dc560e;
+    text-decoration: underline;
+}
+
+.cg-guest-btn {
+    background: transparent;
+    border: none;
+    color: #666666;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.cg-guest-btn:hover {
+    color: #910202;
+}
+
+/* TOAST NOTIFICATION */
+
+.cg-toast {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    background: #910202;
+    color: #ffffff;
+    padding: 13px 20px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.28);
+    z-index: 100001;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    pointer-events: none;
+}
+
+.cg-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+    .nav-cart-btn {
+        padding: 7px 12px;
+        font-size: 13px;
+    }
+
+    .cg-login-modal {
+        padding: 28px 20px 22px;
+    }
+
+    .cg-toast {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        text-align: center;
+    }
+}
