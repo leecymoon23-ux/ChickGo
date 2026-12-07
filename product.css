@@ -1,0 +1,399 @@
+/* ================================
+   CHICK GO PRODUCT PAGE
+   ================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #5c0000, #910202, #dc560e);
+    padding: 40px 20px;
+}
+
+/* ================================
+   PRODUCTS SECTION
+   ================================ */
+
+#products {
+    max-width: 1200px;
+    margin: auto;
+}
+
+#products h2 {
+    text-align: center;
+    color: white;
+    font-size: 42px;
+    margin-bottom: 35px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* ================================
+   PRODUCT CONTAINER
+   ================================ */
+
+.product-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+/* ================================
+   PRODUCT CARD
+   ================================ */
+
+.product-card {
+    background: white;
+    border-radius: 18px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    transition: 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+}
+
+.product-card img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 15px;
+}
+
+.product-card h3 {
+    color: #910202;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.product-card p {
+    color: #dc560e;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+/* ================================
+   BUTTONS
+   ================================ */
+
+.product-card button,
+.next-btn,
+.yes-btn,
+.no-btn,
+.place-btn,
+.payment-btn {
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.product-card button {
+    background: linear-gradient(135deg, #910202, #dc560e);
+    color: white;
+    width: 100%;
+}
+
+.product-card button:hover {
+    transform: scale(1.05);
+}
+
+/* ================================
+   POPUP
+   ================================ */
+
+.popup {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.popup-content {
+    background: white;
+    width: 100%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 20px;
+    padding: 35px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+    position: relative;
+}
+
+/* ================================
+   CLOSE BUTTON
+   ================================ */
+
+.close {
+    position: absolute;
+    right: 20px;
+    top: 12px;
+    font-size: 32px;
+    color: #910202;
+    cursor: pointer;
+}
+
+.close:hover {
+    color: #dc560e;
+}
+
+/* ================================
+   POPUP HEADINGS
+   ================================ */
+
+.popup-content h2 {
+    color: #910202;
+    margin-bottom: 15px;
+    font-size: 28px;
+}
+
+.popup-content p {
+    color: #555;
+    margin-bottom: 20px;
+}
+
+/* ================================
+   QUANTITY
+   ================================ */
+
+.quantity,
+.drink-quantity {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    margin: 20px 0;
+}
+
+.quantity button,
+.drink-quantity button {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: #910202;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.quantity span,
+.drink-quantity span {
+    font-size: 22px;
+    font-weight: bold;
+    min-width: 30px;
+}
+
+/* ================================
+   GENERAL POPUP BUTTONS
+   ================================ */
+
+.next-btn {
+    width: 100%;
+    background: #910202;
+    color: white;
+    margin-top: 15px;
+}
+
+.next-btn:hover {
+    background: #dc560e;
+}
+
+.yes-btn {
+    width: 100%;
+    background: #910202;
+    color: white;
+    margin-bottom: 12px;
+}
+
+.no-btn {
+    width: 100%;
+    background: #eee;
+    color: #910202;
+    margin-bottom: 12px;
+}
+
+.yes-btn:hover,
+.no-btn:hover {
+    transform: scale(1.02);
+}
+
+/* ================================
+   DRINK CHOICE
+   ================================ */
+
+.drink-choice {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff4ef;
+    border: 2px solid #f0b49b;
+    border-radius: 12px;
+    padding: 15px;
+    margin: 12px 0;
+}
+
+.drink-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+}
+
+.drink-info strong {
+    color: #910202;
+    font-size: 18px;
+}
+
+.drink-info span {
+    color: #dc560e;
+    font-weight: bold;
+}
+
+.drink-quantity {
+    margin: 0;
+    gap: 10px;
+}
+
+.drink-quantity button {
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
+}
+
+/* ================================
+   DRINK TOTAL
+   ================================ */
+
+#drinkTotal {
+    color: #910202;
+    margin: 20px 0;
+}
+
+/* ================================
+   ORDER SUMMARY
+   ================================ */
+
+#orderSummary {
+    background: #fff4ef;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: left;
+    margin: 20px 0;
+    line-height: 1.8;
+}
+
+#totalPrice {
+    color: #dc560e;
+    font-size: 24px;
+    margin: 20px 0;
+}
+
+.place-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #910202, #dc560e);
+    color: white;
+    font-size: 18px;
+}
+
+.place-btn:hover {
+    transform: scale(1.03);
+}
+
+/* ================================
+   PAYMENT
+   ================================ */
+
+.payment-btn {
+    width: 100%;
+    background: #910202;
+    color: white;
+    margin: 8px 0;
+}
+
+.payment-btn:hover {
+    background: #dc560e;
+    transform: scale(1.02);
+}
+
+/* ================================
+   SUCCESS
+   ================================ */
+
+.success-message {
+    line-height: 1.7;
+}
+
+.order-btn {
+    display: block;
+    background: linear-gradient(135deg, #910202, #dc560e);
+    color: white;
+    text-decoration: none;
+    padding: 14px;
+    border-radius: 10px;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+.order-btn:hover {
+    transform: scale(1.03);
+}
+
+/* ================================
+   MOBILE
+   ================================ */
+
+@media (max-width: 900px) {
+    .product-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 25px 12px;
+    }
+
+    #products h2 {
+        font-size: 30px;
+    }
+
+    .product-container {
+        grid-template-columns: 1fr;
+    }
+
+    .popup-content {
+        padding: 25px 20px;
+    }
+
+    .drink-choice {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .drink-info {
+        align-items: center;
+    }
+}

@@ -1,0 +1,16 @@
+
+# Private configuration
+.env
+
+# Customer and order data
+data/orders.json
+data/users.json
+data/admins.json
+
+# Temporary files
+*.log
+*.tmp
+
+# Windows files
+Thumbs.db
+desktop.ini

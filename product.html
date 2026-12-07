@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ChickGo Products</title>
+
+    <link rel="stylesheet" href="chick go.css">
+    <link rel="stylesheet" href="product.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="header">
+    <nav class="navbar">
+
+        <div class="logo">
+            Chick<span>Go</span>
+        </div>
+
+        <ul class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="product.html">Products</a>
+            <a href="register.php">Register</a>
+        </ul>
+
+    </nav>
+</header>
+
+
+<!-- PRODUCTS SECTION -->
+<section id="products">
+
+    <h2>Our Products</h2>
+
+    <div class="product-container" id="productContainer">
+
+        <p>Loading Chick Go products...</p>
+
+    </div>
+
+</section>
+
+
+<!-- ORDER POPUP -->
+<div id="orderPopup" class="popup">
+
+    <div class="popup-content">
+
+        <!-- CHOOSE ANOTHER FLAVOR -->
+        <div id="flavorStep" style="display:none;">
+
+            <h2>Choose Another Flavor</h2>
+
+            <p>Add another chicken flavor to your order.</p>
+
+            <div id="flavorOptions"></div>
+
+            <button
+                type="button"
+                class="no-btn"
+                onclick="showStep('foodStep')">
+                Back
+            </button>
+
+        </div>
+
+
+        <!-- STEP 1: FOOD -->
+        <div id="foodStep">
+
+            <span class="close" onclick="closePopup()">&times;</span>
+
+            <h2>Choose Your Food</h2>
+
+            <p id="selectedFood"></p>
+
+            <label>Quantity:</label>
+
+            <div class="quantity">
+
+                <button type="button" onclick="changeQuantity(-1)">
+                    −
+                </button>
+
+                <span id="quantity">1</span>
+
+                <button type="button" onclick="changeQuantity(1)">
+                    +
+                </button>
+
+            </div>
+
+            <button
+                type="button"
+                class="next-btn"
+                onclick="showFlavorOptions()">
+                Add Another Chicken Flavor
+            </button>
+
+            <button
+                type="button"
+                class="next-btn"
+                onclick="chooseDrink()">
+                Continue
+            </button>
+
+        </div>
+
+
+        <!-- STEP 2: DRINK QUESTION -->
+        <div id="drinkQuestion" style="display:none;">
+
+            <h2>Add Drinks and Add-ons?</h2>
+
+            <p>Would you like to add drinks or fries to your order?</p>
+
+            <button
+                type="button"
+                class="yes-btn"
+                onclick="showDrinks()">
+                Yes, Add Drinks or Fries
+            </button>
+
+            <button
+                type="button"
+                class="no-btn"
+                onclick="continueFromDrinks()">
+                No Drinks
+            </button>
+
+        </div>
+
+
+        <!-- STEP 3: DRINKS AND ADD-ONS -->
+        <div id="drinkStep" style="display:none;">
+
+            <h2>Choose Your Drinks</h2>
+
+            <p>Select the quantity of each drink you want.</p>
+
+            <div id="drinkOptions"></div>
+
+            <h2>Choose Your Add-ons</h2>
+
+            <div id="addOnOptions"></div>
+
+            <h3 id="drinkTotal">
+                Drinks and Add-ons Total: ₱0.00
+            </h3>
+
+            <button
+                type="button"
+                class="next-btn"
+                onclick="continueFromDrinks()">
+                Continue to Summary
+            </button>
+
+        </div>
+
+
+        <!-- STEP 4: ORDER SUMMARY -->
+        <div id="summaryStep" style="display:none;">
+
+            <h2>Order Summary</h2>
+
+            <div id="orderSummary"></div>
+
+            <h3 id="totalPrice"></h3>
+
+            <button
+                type="button"
+                class="place-btn"
+                onclick="showPayment()">
+                Proceed to Payment
+            </button>
+
+        </div>
+
+
+        <!-- STEP 5: PAYMENT -->
+        <div id="paymentStep" style="display:none;">
+
+            <h2>Choose Payment Method</h2>
+
+            <p>Select your preferred payment method:</p>
+
+            <button
+                type="button"
+                class="payment-btn"
+                onclick="completeOrder('Cash on Delivery')">
+                Cash on Delivery
+            </button>
+
+            <button
+                type="button"
+                class="payment-btn"
+                onclick="completeOrder('GCash')">
+                GCash
+            </button>
+
+            <button
+                type="button"
+                class="payment-btn"
+                onclick="completeOrder('Cash on Pick-up')">
+                Cash on Pick-up
+            </button>
+
+        </div>
+
+
+        <!-- STEP 6: SUCCESS -->
+        <div id="successStep" style="display:none;">
+
+            <h2>Order Confirmed!</h2>
+
+            <p class="success-message">
+                Your order is being processed.
+                Thank you for ordering from Chick Go!
+            </p>
+
+            <a href="delivery.php" class="order-btn">
+                CONTINUE
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- HIDDEN PHP FORM -->
+<form
+    id="phpOrderForm"
+    action="product.php"
+    method="POST"
+    style="display:none;">
+
+    <input type="hidden" name="chicken" id="phpChicken">
+
+    <input type="hidden" name="quantity" id="phpQuantity">
+
+    <input type="hidden" name="drink" id="phpDrink">
+
+    <input type="hidden" name="add_on" id="phpAddOn">
+
+    <input type="hidden" name="payment_method" id="phpPayment">
+
+</form>
+
+
+<!-- JAVASCRIPT -->
+<script src="Javascript.js"></script>
+
+</body>
+</html>

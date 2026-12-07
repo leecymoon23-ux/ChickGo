@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ChickGo</title>
+
+    <!-- Chick Go CSS -->
+    <link rel="stylesheet" href="chick go.css">
+
+</head>
+
+<body>
+
+<!-- =========================================
+     HEADER / NAVBAR
+========================================= -->
+
+
+<!-- HEADER / NAVBAR -->
+<header class="header">
+
+    <a href="index.html" class="logo">
+        <img src="images/chick-go-logo.png.png" alt="Chick Go Logo">
+        <span>Chick Go</span>
+    </a>
+
+    <nav class="navbar">
+        <a href="index.html">Home</a>
+        <a href="product.html">Products</a>
+        <a href="register.php">Register</a>
+        <a href="track_order.php">Track Order</a>
+    </nav>
+
+</header>
+
+
+<!-- =========================================
+     HOME
+========================================= -->
+
+<section class="hero" id="home">
+
+    <!-- LEFT / CENTER TEXT -->
+
+    <div class="hero-content">
+
+        <h1>ChickGo</h1>
+
+        <h2>World Famous Chicken</h2>
+
+        <p>
+            Crispy. Juicy. Flavorful.
+        </p>
+
+        <a href="product.html" class="hero-btn">
+            ORDER NOW
+        </a>
+
+    </div>
+
+
+    <!-- RIGHT PHOTO BOX -->
+
+    <div class="hero-image">
+
+        <img
+            src="images/image chicken 1.jpg.png"
+            class="hero-slide active"
+            alt="ChickGo Chicken"
+        >
+
+        <img
+            src="images/image chicken 2.png"
+            class="hero-slide"
+            alt="ChickGo Chicken"
+        >
+
+        <img
+            src="images/image chicken 3.jpg"
+            class="hero-slide"
+            alt="ChickGo Chicken"
+        >
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     MISSION
+========================================= -->
+
+<section class="mission" id="mission">
+
+    <div class="mission-content">
+
+        <p class="section-label">
+            OUR MISSION
+        </p>
+
+        <h2>
+            Our Mission
+        </h2>
+
+        <p>
+            Our mission is to provide delicious, crispy, juicy,
+             and flavorful chicken while giving our customers a simple, 
+             convenient, and enjoyable ordering experience. We are committed to
+              using quality ingredients to ensure that every meal is fresh and satisfying.
+               We aim to offer a variety of chicken flavors and add-ons to suit the
+                different tastes and preferences of our customers. Through our website,
+                 we make ordering food faster, easier, and more accessible. 
+                 We also strive to provide excellent customer service and ensure 
+                 that every customer feels valued. Ultimately, Chick Go aims to bring 
+                 happiness to every meal by serving delicious food that customers can 
+                 enjoy and love.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     VISION
+========================================= -->
+
+<section class="vision" id="vision">
+
+    <div class="vision-content">
+
+        <p class="section-label">
+            OUR VISION
+        </p>
+
+        <h2>
+            Our Vision
+        </h2>
+
+        <p>
+            Our vision is to become a trusted and convenient online chicken 
+            ordering platform that provides quality food and excellent service 
+            to every customer. We aim to be recognized for our delicious chicken,
+             variety of flavors, and customer satisfaction. We aspire to make 
+             online food ordering easier, faster, and more enjoyable for everyone. 
+             Through continuous improvement and innovation, we hope to enhance our
+              website and provide a better ordering experience. Ultimately, 
+              Chick Go envisions becoming a preferred choice for customers
+               who want tasty, affordable, and satisfying chicken meals.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     CONTACT US
+========================================= -->
+
+<section class="contact" id="contact">
+
+    <div class="contact-content">
+
+        <p class="section-label">
+            CONTACT US
+        </p>
+
+        <h2>
+            Contact Us
+        </h2>
+
+        <p>
+            Have questions or concerns? We would love to hear
+            from you.
+        </p>
+
+        <p>
+            <strong>Email:</strong> chickgo@gmail.com
+        </p>
+
+        <p>
+            <strong>Phone:</strong> 0993-776-0153
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     FOOTER
+========================================= -->
+
+<footer>
+
+    <div class="footer-content">
+
+        <div class="footer-logo">
+            Chick<span>Go</span>
+        </div>
+
+        <p>
+            World Famous Chicken.
+            Crispy. Juicy. Flavorful.
+        </p>
+
+        <p class="copyright">
+            © 2026 ChickGo. All Rights Reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+
+<!-- =========================================
+     IMAGE SLIDER JAVASCRIPT
+========================================= -->
+
+<script>
+
+    let currentSlide = 0;
+
+    const slides = document.querySelectorAll(".hero-slide");
+
+    function changeSlide() {
+
+        // Remove active image
+        slides[currentSlide].classList.remove("active");
+
+        // Move to next image
+        currentSlide++;
+
+        // Return to first image after the last one
+        if (currentSlide >= slides.length) {
+            currentSlide = 0;
+        }
+
+        // Show the new image
+        slides[currentSlide].classList.add("active");
+
+    }
+
+    // Change image every 5 seconds
+    setInterval(changeSlide, 5000);
+
+</script>
+
+</body>
+
+</html>

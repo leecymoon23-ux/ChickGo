@@ -1,0 +1,390 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+
+    font-family: Arial, sans-serif;
+
+    background:
+        linear-gradient(
+            rgba(255,248,239,0.92),
+            rgba(255,248,239,0.92)
+        ),
+        url("images/background.png");
+
+    background-size: cover;
+
+    background-position: center;
+
+    min-height: 100vh;
+}
+
+
+/* HEADER */
+
+.delivery-header {
+
+    height: 75px;
+
+    background: white;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 0 8%;
+
+    box-shadow:
+        0 2px 10px rgba(0,0,0,0.1);
+}
+
+.back {
+
+    text-decoration: none;
+
+    color: #d62828;
+
+    font-weight: bold;
+}
+
+.delivery-logo {
+
+    font-size: 25px;
+
+    font-weight: 900;
+
+    color: #d62828;
+}
+
+
+/* CONTAINER */
+
+.delivery-container {
+
+    max-width: 600px;
+
+    margin: 50px auto;
+
+    padding: 0 20px;
+}
+
+
+/* TITLE */
+
+.delivery-title {
+
+    text-align: center;
+
+    margin-bottom: 30px;
+}
+
+.delivery-title p {
+
+    color: #d62828;
+
+    font-weight: bold;
+
+    letter-spacing: 3px;
+}
+
+.delivery-title h1 {
+
+    font-size: 38px;
+
+    margin: 10px 0;
+
+    color: #222;
+}
+
+.delivery-title span {
+
+    color: #666;
+}
+
+
+/* ORDER BOX */
+
+.order-box {
+
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 15px;
+
+    margin-bottom: 20px;
+
+    box-shadow:
+        0 5px 20px rgba(0,0,0,0.08);
+}
+
+.order-box h2 {
+
+    margin-bottom: 20px;
+}
+
+.selected-product {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+}
+
+.selected-product h3 {
+
+    color: #d62828;
+
+    font-size: 20px;
+}
+
+.selected-product p {
+
+    color: #777;
+
+    margin-top: 5px;
+}
+
+.selected-product strong {
+
+    color: #f28c28;
+
+    font-size: 22px;
+}
+
+
+/* QUANTITY */
+
+.quantity {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    margin-top: 20px;
+}
+
+.quantity button {
+
+    width: 35px;
+
+    height: 35px;
+
+    border: none;
+
+    background: #d62828;
+
+    color: white;
+
+    font-size: 22px;
+
+    border-radius: 5px;
+
+    cursor: pointer;
+}
+
+.quantity span {
+
+    font-weight: bold;
+
+    font-size: 18px;
+}
+
+
+/* FORM */
+
+.delivery-form {
+
+    background: white;
+
+    padding: 30px;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 5px 20px rgba(0,0,0,0.08);
+}
+
+.delivery-form h2 {
+
+    margin-bottom: 25px;
+}
+
+
+/* LABEL */
+
+.delivery-form > label {
+
+    display: block;
+
+    font-weight: bold;
+
+    margin-top: 18px;
+
+    margin-bottom: 7px;
+}
+
+
+/* INPUTS */
+
+.delivery-form input[type="text"],
+.delivery-form input[type="tel"],
+.delivery-form select,
+.delivery-form textarea {
+
+    width: 100%;
+
+    padding: 13px;
+
+    border: 1px solid #ddd;
+
+    border-radius: 7px;
+
+    font-size: 15px;
+
+    outline: none;
+}
+
+.delivery-form input:focus,
+.delivery-form select:focus,
+.delivery-form textarea:focus {
+
+    border-color: #d62828;
+}
+
+.delivery-form textarea {
+
+    height: 90px;
+
+    resize: none;
+}
+
+
+/* DELIVERY OPTIONS */
+
+.delivery-options {
+
+    display: flex;
+
+    gap: 15px;
+}
+
+.option {
+
+    flex: 1;
+
+    border: 1px solid #ddd;
+
+    padding: 15px;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+}
+
+.option input {
+
+    margin-right: 7px;
+}
+
+
+/* TOTAL */
+
+.total-box {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    border-top: 1px solid #ddd;
+
+    margin-top: 30px;
+
+    padding-top: 20px;
+
+    font-size: 20px;
+}
+
+.total-box strong {
+
+    color: #d62828;
+
+    font-size: 27px;
+}
+
+
+/* PLACE ORDER */
+
+.place-order {
+
+    width: 100%;
+
+    margin-top: 20px;
+
+    padding: 15px;
+
+    background: #d62828;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 7px;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.place-order:hover {
+
+    background: #ad2020;
+
+    transform: translateY(-2px);
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .delivery-header {
+
+        padding: 0 5%;
+    }
+
+    .delivery-logo {
+
+        font-size: 19px;
+    }
+
+    .delivery-title h1 {
+
+        font-size: 30px;
+    }
+
+    .delivery-form {
+
+        padding: 20px;
+    }
+
+    .delivery-options {
+
+        flex-direction: column;
+    }
+
+}

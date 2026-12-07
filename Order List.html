@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Chick Go | Delivery</title>
+
+    <link rel="stylesheet" href="product.css">
+
+</head>
+
+<body>
+
+
+<div class="delivery-page">
+
+
+    <!-- HEADER -->
+
+    <header class="delivery-header">
+
+        <a href="index.html" class="back">
+            ← Back
+        </a>
+
+        <div class="delivery-logo">
+             CHICK GO
+        </div>
+
+    </header>
+
+
+    <!-- MAIN -->
+
+    <main class="delivery-container">
+
+
+        <div class="delivery-title">
+
+            <p>CHICK GO</p>
+
+            <h1>
+                WHERE SHOULD WE
+                DELIVER?
+            </h1>
+
+            <span>
+                Enter your information below.
+            </span>
+
+        </div>
+
+
+        <!-- ORDER INFORMATION -->
+
+        <div class="order-box">
+
+            <h2>Your Order</h2>
+
+            <a href="product.html"
+   class="order-button">
+    Order Now
+</a>
+
+            <div class="selected-product">
+
+                <div>
+
+                    <h3 id="productName">
+                        Product
+                    </h3>
+
+                    <p>
+                        Quantity:
+                        <span id="quantityDisplay">
+                            1
+                        </span>
+                    </p>
+
+                </div>
+
+                <strong id="productPrice">
+                    ₱0
+                </strong>
+
+            </div>
+
+
+            <div class="quantity">
+
+                <button onclick="changeQuantity(-1)">
+                    −
+                </button>
+
+                <span id="quantity">
+                    1
+                </span>
+
+                <button onclick="changeQuantity(1)">
+                    +
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- DELIVERY FORM -->
+
+        <form
+            class="delivery-form"
+            onsubmit="placeOrder(event)"
+        >
+
+            <h2>
+                Delivery Information
+            </h2>
+
+
+            <label>
+                Full Name
+            </label>
+
+            <input
+                type="text"
+                id="name"
+                placeholder="Enter your full name"
+                required
+            >
+
+
+            <label>
+                Phone Number
+            </label>
+
+            <input
+                type="tel"
+                id="phone"
+                placeholder="09XXXXXXXXX"
+                required
+            >
+
+
+            <label>
+                Municipality
+            </label>
+
+            <select id="municipality" required>
+
+                <option value="">
+                    Select your municipality
+                </option>
+
+                <option>
+                    Tagbilaran City
+                </option>
+
+                <option>
+                    Panglao
+                </option>
+
+                <option>
+                    Dauis
+                </option>
+
+                <option>
+                    Baclayon
+                </option>
+
+                <option>
+                    Loboc
+                </option>
+
+                <option>
+                    Loay
+                </option>
+
+                <option>
+                    Bilar
+                </option>
+
+                <option>
+                    Carmen
+                </option>
+
+                <option>
+                    Balilihan
+                </option>
+
+                <option>
+                    Catigbian
+                </option>
+
+                <option>
+                    Corella
+                </option>
+
+                <option>
+                    Other
+                </option>
+
+            </select>
+
+
+            <label>
+                Complete Address
+            </label>
+
+            <textarea
+                id="address"
+                placeholder="House number, street, barangay..."
+                required
+            ></textarea>
+
+
+            <label>
+                Delivery Option
+            </label>
+
+            <div class="delivery-options">
+
+                <label class="option">
+
+                    <input
+                        type="radio"
+                        name="delivery"
+                        value="Delivery"
+                        checked
+                    >
+
+                    🚴 Delivery
+
+                </label>
+
+
+                <label class="option">
+
+                    <input
+                        type="radio"
+                        name="delivery"
+                        value="Pick-up"
+                    >
+
+                    🛍 Pick-up
+
+                </label>
+
+            </div>
+
+
+            <label>
+                Payment Method
+            </label>
+
+            <select id="payment" required>
+
+                <option value="">
+                    Select payment
+                </option>
+
+                <option>
+                    Cash on Delivery
+                </option>
+
+                <option>
+                    GCash
+                </option>
+
+            </select>
+
+
+            <!-- TOTAL -->
+
+            <div class="total-box">
+
+                <span>
+                    Total
+                </span>
+
+                <strong id="total">
+                    ₱0
+                </strong>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="place-order"
+            >
+                PLACE ORDER →
+            </button>
+
+
+        </form>
+
+
+    </main>
+
+</div>
+
+
+<script>
+
+let quantity = 1;
+
+let price = 0;
+
+
+/* GET PRODUCT FROM URL */
+
+const params =
+    new URLSearchParams(window.location.search);
+
+const product =
+    params.get("product");
+
+const productPrice =
+    params.get("price");
+
+
+/* SHOW PRODUCT */
+
+if (product) {
+
+    document.getElementById("productName")
+        .textContent = product;
+
+}
+
+if (productPrice) {
+
+    price = Number(productPrice);
+
+    document.getElementById("productPrice")
+        .textContent = "₱" + price;
+
+    updateTotal();
+
+}
+
+
+/* QUANTITY */
+
+function changeQuantity(amount) {
+
+    quantity += amount;
+
+    if (quantity < 1) {
+
+        quantity = 1;
+
+    }
+
+    document.getElementById("quantity")
+        .textContent = quantity;
+
+    document.getElementById("quantityDisplay")
+        .textContent = quantity;
+
+    updateTotal();
+
+}
+
+
+/* TOTAL */
+
+function updateTotal() {
+
+    let total = price * quantity;
+
+    document.getElementById("total")
+        .textContent = "₱" + total;
+
+}
+
+
+/* PLACE ORDER */
+
+function placeOrder(event) {
+
+    event.preventDefault();
+
+    const name =
+        document.getElementById("name").value;
+
+    const municipality =
+        document.getElementById("municipality").value;
+
+    const address =
+        document.getElementById("address").value;
+
+    const payment =
+        document.getElementById("payment").value;
+
+    const total =
+        price * quantity;
+
+
+    alert(
+        "Thank you, " + name +
+        "!\n\n" +
+
+        "Order: " + product +
+        "\nQuantity: " + quantity +
+        "\nTotal: ₱" + total +
+        "\n\nDelivery to: " +
+        municipality +
+        "\nAddress: " +
+        address +
+        "\n\nPayment: " +
+        payment +
+
+        "\n\nYour order has been received!"
+    );
+
+}
+
+</script>
+
+
+</body>
+</html>

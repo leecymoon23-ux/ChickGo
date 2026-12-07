@@ -1,0 +1,74 @@
+[
+    {
+        "id": "original-crispy",
+        "name": "Original Crispy",
+        "category": "Food",
+        "price": 120,
+        "image": "images/fried_chicken_100x100.jpg",
+        "active": true
+    },
+    {
+        "id": "spicy-crispy",
+        "name": "Spicy Crispy",
+        "category": "Food",
+        "price": 130,
+        "image": "images/spicy_chimken_100x100.webp",
+        "active": true
+    },
+    {
+        "id": "smoky-bbq",
+        "name": "Smoky BBQ",
+        "category": "Food",
+        "price": 130,
+        "image": "images/smoky_bbq_100x100.png",
+        "active": true
+    },
+    {
+        "id": "honey-butter",
+        "name": "Honey Butter",
+        "category": "Food",
+        "price": 135,
+        "image": "images/honey_butter_100x100.png",
+        "active": true
+    },
+    {
+        "id": "garlic-parmesan",
+        "name": "Garlic Parmesan",
+        "category": "Food",
+        "price": 135,
+        "image": "images/garlic_parmesan_100x100.webp",
+        "active": true
+    },
+    {
+        "id": "fries",
+        "name": "Fries",
+        "category": "Add-ons",
+        "price": 80,
+        "image": "images/fries_100x100.jpg",
+        "active": true
+    },
+    {
+        "id": "ice-tea",
+        "name": "Ice Tea",
+        "category": "Drinks",
+        "price": 50,
+        "image": "",
+        "active": true
+    },
+    {
+        "id": "coke",
+        "name": "Coke",
+        "category": "Drinks",
+        "price": 45,
+        "image": "",
+        "active": true
+    },
+    {
+        "id": "P6b05f7660602d",
+        "name": "Korean Yangnyeom",
+        "category": "Food",
+        "price": 159.87,
+        "image": "",
+        "active": true
+    }
+]
