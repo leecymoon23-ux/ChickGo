@@ -5,11 +5,11 @@ if (defined("CHICKGO_BOOTSTRAPPED")) {
 }
 define("CHICKGO_BOOTSTRAPPED", true);
 
-function chickgo_is_vercel(): bool {
+function chickgo_is_vercel() {
     return (bool) (getenv("VERCEL") || getenv("VERCEL_ENV") || getenv("VERCEL_URL"));
 }
 
-function chickgo_data_dir(): string {
+function chickgo_data_dir() {
     if (!chickgo_is_vercel()) {
         $localDir = __DIR__ . "/data";
         if (!is_dir($localDir)) {
@@ -25,8 +25,8 @@ function chickgo_data_dir(): string {
     return $tmpDir;
 }
 
-function chickgo_data_path(string $filename): string {
-    $safeName = basename($filename);
+function chickgo_data_path($filename) {
+    $safeName = basename((string) $filename);
     $seedPath = __DIR__ . "/data/" . $safeName;
 
     if (!chickgo_is_vercel()) {
@@ -37,25 +37,31 @@ function chickgo_data_path(string $filename): string {
     $runtimePath = chickgo_data_dir() . "/" . $safeName;
 
     if (!file_exists($runtimePath) && file_exists($seedPath)) {
-        @copy($seedPath, $runtimePath);
+        if (!@copy($seedPath, $runtimePath)) {
+            return $seedPath;
+        }
+    }
+
+    if (!file_exists($runtimePath) && file_exists($seedPath)) {
+        return $seedPath;
     }
 
     return $runtimePath;
 }
 
 class ChickGoCookieSessionHandler implements SessionHandlerInterface {
-    private string $cookieName = "chickgo_session";
-    private string $secret;
+    private $cookieName = "chickgo_session";
+    private $secret;
 
-    public function __construct(string $secret) {
-        $this->secret = $secret;
+    public function __construct($secret) {
+        $this->secret = (string) $secret;
     }
 
-    private function base64UrlEncode(string $data): string {
+    private function base64UrlEncode($data) {
         return rtrim(strtr(base64_encode($data), "+/", "-_"), "=");
     }
 
-    private function base64UrlDecode(string $data): string|false {
+    private function base64UrlDecode($data) {
         $pad = strlen($data) % 4;
         if ($pad > 0) {
             $data .= str_repeat("=", 4 - $pad);
@@ -63,7 +69,7 @@ class ChickGoCookieSessionHandler implements SessionHandlerInterface {
         return base64_decode(strtr($data, "-_", "+/"), true);
     }
 
-    private function isHttps(): bool {
+    private function isHttps() {
         if (!empty($_SERVER["HTTPS"]) && $_SERVER["HTTPS"] !== "off") {
             return true;
         }
@@ -73,34 +79,43 @@ class ChickGoCookieSessionHandler implements SessionHandlerInterface {
         return false;
     }
 
-    private function sendCookie(string $value, int $expires): void {
+    private function sendCookie($value, $expires) {
         if (headers_sent()) {
             return;
         }
-        setcookie($this->cookieName, $value, [
-            "expires" => $expires,
-            "path" => "/",
-            "secure" => $this->isHttps(),
-            "httponly" => true,
-            "samesite" => "Lax"
-        ]);
+        if (PHP_VERSION_ID >= 70300) {
+            setcookie($this->cookieName, $value, [
+                "expires" => $expires,
+                "path" => "/",
+                "secure" => $this->isHttps(),
+                "httponly" => true,
+                "samesite" => "Lax"
+            ]);
+        } else {
+            setcookie($this->cookieName, $value, $expires, "/", "", $this->isHttps(), true);
+        }
     }
 
-    public function open(string $path, string $name): bool {
+    #[\ReturnTypeWillChange]
+    public function open($path, $name) {
         return true;
     }
 
-    public function close(): bool {
+    #[\ReturnTypeWillChange]
+    public function close() {
         return true;
     }
 
-    public function read(string $id): string|false {
-        $raw = $_COOKIE[$this->cookieName] ?? "";
+    #[\ReturnTypeWillChange]
+    public function read($id) {
+        $raw = isset($_COOKIE[$this->cookieName]) ? $_COOKIE[$this->cookieName] : "";
         if (!is_string($raw) || strpos($raw, ".") === false) {
             return "";
         }
 
-        [$payloadB64, $sig] = explode(".", $raw, 2);
+        $parts = explode(".", $raw, 2);
+        $payloadB64 = $parts[0];
+        $sig = $parts[1];
         $expected = hash_hmac("sha256", $payloadB64, $this->secret);
 
         if (!hash_equals($expected, $sig)) {
@@ -111,7 +126,8 @@ class ChickGoCookieSessionHandler implements SessionHandlerInterface {
         return $decoded === false ? "" : $decoded;
     }
 
-    public function write(string $id, string $data): bool {
+    #[\ReturnTypeWillChange]
+    public function write($id, $data) {
         if ($data === "") {
             $this->sendCookie("", time() - 42000);
             return true;
@@ -123,18 +139,20 @@ class ChickGoCookieSessionHandler implements SessionHandlerInterface {
         return true;
     }
 
-    public function destroy(string $id): bool {
+    #[\ReturnTypeWillChange]
+    public function destroy($id) {
         unset($_COOKIE[$this->cookieName]);
         $this->sendCookie("", time() - 42000);
         return true;
     }
 
-    public function gc(int $max_lifetime): int|false {
+    #[\ReturnTypeWillChange]
+    public function gc($max_lifetime) {
         return 0;
     }
 }
 
-function chickgo_start_session(): void {
+function chickgo_start_session() {
     if (session_status() === PHP_SESSION_ACTIVE) {
         return;
     }

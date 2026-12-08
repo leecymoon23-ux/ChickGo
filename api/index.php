@@ -3,10 +3,16 @@
 require_once __DIR__ . "/../bootstrap.php";
 
 $projectRoot = realpath(__DIR__ . "/..");
-$requestUri = $_SERVER["REQUEST_URI"] ?? "/";
-$path = parse_url($requestUri, PHP_URL_PATH);
-$path = is_string($path) ? rawurldecode($path) : "/";
-$relative = ltrim($path, "/");
+
+if (isset($_GET["__route"]) && is_string($_GET["__route"])) {
+    $relative = ltrim(rawurldecode($_GET["__route"]), "/");
+    unset($_GET["__route"], $_REQUEST["__route"]);
+} else {
+    $requestUri = $_SERVER["REQUEST_URI"] ?? "/";
+    $path = parse_url($requestUri, PHP_URL_PATH);
+    $path = is_string($path) ? rawurldecode($path) : "/";
+    $relative = ltrim($path, "/");
+}
 
 if ($relative === "") {
     header("Location: /index.html");

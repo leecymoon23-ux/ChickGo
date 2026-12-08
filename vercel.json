@@ -6,11 +6,11 @@
     }
   },
   "routes": [
-    { "src": "^/data/(.*)$", "status": 403, "dest": "/api/index.php" },
-    { "src": "^/bootstrap\\.php$", "status": 403, "dest": "/api/index.php" },
-    { "src": "^/(.*\\.php)$", "dest": "/api/index.php" },
+    { "src": "^/data/(.*)$", "status": 403, "dest": "/api/index.php?__route=data/$1" },
+    { "src": "^/bootstrap\\.php$", "status": 403, "dest": "/api/index.php?__route=bootstrap.php" },
+    { "src": "^/(.*\\.php)$", "dest": "/api/index.php?__route=$1" },
     { "src": "^/$", "dest": "/index.html" },
     { "handle": "filesystem" },
-    { "src": "^/(.*)$", "dest": "/api/index.php" }
+    { "src": "^/(.*)$", "dest": "/api/index.php?__route=$1" }
   ]
 }
