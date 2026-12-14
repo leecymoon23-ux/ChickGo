@@ -52,7 +52,7 @@
         "name": "Ice Tea",
         "category": "Drinks",
         "price": 50,
-        "image": "",
+        "image": "images/763050174_1380291170903705_9204612732966137048_n.jpg",
         "active": true
     },
     {
@@ -60,7 +60,7 @@
         "name": "Coke",
         "category": "Drinks",
         "price": 45,
-        "image": "",
+        "image": "images/763028032_894176746647262_2651072740018159122_n.jpg",
         "active": true
     },
     {
@@ -68,7 +68,87 @@
         "name": "Korean Yangnyeom",
         "category": "Food",
         "price": 159.87,
-        "image": "",
+        "image": "images/Korean Yangnyeom.jpg",
+        "active": true
+    },
+    {
+        "id": "orange-berry-soda",
+        "name": "Orange Berry Soda",
+        "category": "Drinks",
+        "price": 65,
+        "image": "images/orange_berry_soda.jpg",
+        "active": true
+    },
+    {
+        "id": "coleslaw",
+        "name": "Coleslaw",
+        "category": "Add-ons",
+        "price": 35,
+        "image": "images/coleslaw.jpg",
+        "active": true
+    },
+    {
+        "id": "cheese_sticks",
+        "name": "Cheese Fries",
+        "category": "Add-ons",
+        "price": 90,
+        "image": "images/cheese_sticks.jpg",
+        "active": true
+    },
+    {
+        "id": "onion_rings",
+        "name": "onion_ringss",
+        "category": "Add-ons",
+        "price": 95,
+        "image": "images/onion_rings.jpg",
+        "active": true
+    },
+    {
+        "id": "chicken_nuggets",
+        "name": "chicken_nuggets",
+        "category": "Add-ons",
+        "price": 65,
+        "image": "images/chicken_nuggets.jpg",
+        "active": true
+    },
+    {
+        "id": "cheese_dip",
+        "name": "Cheese dip",
+        "category": "Add-ons",
+        "price": 90,
+        "image": "images/cheese_dip.jpg",
+        "active": true
+    },
+    {
+        "id": "Blue_lemon_soda",
+        "name": "Blue Lemon Soda",
+        "category": "Drinks",
+        "price": 60,
+        "image": "images/blue_lemon_soda.jpg",
+        "active": true
+    },
+    {
+        "id": "Ice_Coffe",
+        "name": "Ice Coffee",
+        "category": "Drinks",
+        "price": 55,
+        "image": "images/ice_coffee.jpg",
+        "active": true
+    },
+    {
+        "id": "Lemonade",
+        "name": "Lemonade",
+        "category": "Drinks",
+        "price": 60,
+        "image": "images/Lemonade.jpg",
+        "active": true
+    },
+    {
+        "id": "P6b18d00ac5c35",
+        "name": "Orange Juice",
+        "category": "Drinks",
+        "price": 55,
+        "image": "images/orange_juice.jpg",
         "active": true
     }
 ]
